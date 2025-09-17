@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keith Peck — CTE & Computer Science Educator</title>
+  <meta name="description" content="Portfolio-style index page for Keith Peck, CTE Computer Science Facilitator & Teacher in the Puget Sound region." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: 14 14 18;
+      --fg: 246 247 250;
+      --muted: 180 180 190;
+      --card: 26 27 34;
+      --acc: 56 189 248; /* cyan-400 */
+      --acc-2: 168 85 247; /* fuchsia-500 */
+      --ring: 94 234 212; /* teal-300 */
+      --ok: 34 197 94;    /* green-500 */
+      --warn: 250 204 21; /* yellow-400 */
+      --danger: 244 63 94;/* rose-500 */
+    }
+    .light{
+      --bg: 247 249 252;
+      --fg: 18 23 36;
+      --muted: 92 98 112;
+      --card: 255 255 255;
+      --acc: 2 132 199; /* sky-600 */
+      --acc-2: 217 70 239; /* fuchsia-500 */
+      --ring: 14 165 233; /* sky-500 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:"Outfit", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:rgb(var(--fg));
+      background:radial-gradient(1200px 800px at 10% -10%, rgba(var(--acc),.16), transparent 60%),
+                 radial-gradient(900px 700px at 110% 10%, rgba(var(--acc-2),.10), transparent 60%),
+                 rgb(var(--bg));
+      line-height:1.6;
+    }
+    a{color:rgb(var(--acc));text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,0));
+      border-bottom:1px solid rgba(var(--fg),.06);
+    }
+    .nav-inner{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:36px;height:36px;border-radius:12px;background:
+      conic-gradient(from 180deg at 50% 50%, rgba(var(--acc),.9), rgba(var(--acc-2),.9), rgba(var(--ring),.9));
+      box-shadow:0 8px 30px rgba(0,0,0,.25), inset 0 0 18px rgba(255,255,255,.25);
+    }
+    .brand b{font-weight:800;letter-spacing:.2px}
+    .nav a{opacity:.9}
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--fg),.12);background:rgba(var(--card),.2)}
+    .btn:hover{border-color:rgba(var(--fg),.25);box-shadow:0 0 0 4px rgba(var(--ring),.2)}
+
+    /* HERO */
+    .hero{padding:72px 24px 36px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:28px}
+    .title{font-size:clamp(28px, 4.4vw, 54px);line-height:1.08;margin:0 0 8px;font-weight:900;letter-spacing:-.5px}
+    .subtitle{font-size:clamp(16px, 1.4vw, 20px);opacity:.85;margin:10px 0 20px}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9999px;border:1px solid rgba(var(--fg),.12);background:rgba(var(--card),.35);backdrop-filter:blur(6px);}
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+
+    .card{border:1px solid rgba(var(--fg),.08);background:rgba(var(--card),.65);border-radius:20px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);}
+    .glass{backdrop-filter:saturate(140%) blur(8px)}
+
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .kpi .item{padding:16px;border-radius:16px;background:linear-gradient(180deg, rgba(var(--card),.8), rgba(var(--card),.5));border:1px solid rgba(var(--fg),.06)}
+    .kpi .num{font-weight:900;font-size:28px}
+    .kpi .lbl{opacity:.75;font-size:12px;letter-spacing:.3px}
+
+    .portrait{
+      aspect-ratio:1/1;border-radius:24px;position:relative;overflow:hidden;border:1px solid rgba(var(--fg),.08);
+      background:
+        radial-gradient(60% 60% at 70% 20%, rgba(var(--acc),.25), transparent 60%),
+        radial-gradient(60% 60% at 20% 80%, rgba(var(--ring),.2), transparent 60%),
+        linear-gradient(160deg, rgba(var(--card),.9), rgba(var(--card),.55));
+      display:grid;place-items:center;color:rgba(var(--fg),.85);
+      font-weight:700;letter-spacing:.3px
+    }
+
+    /* Sections */
+    section{scroll-margin-top:82px}
+    .section-title{font-size:26px;margin:6px 0 14px;font-weight:800}
+    .section-sub{opacity:.8;margin:-6px 0 20px}
+
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(var(--fg),.12);opacity:.9}
+    .badge.ok{border-color:rgba(var(--ok),.5);color:rgb(var(--ok))}
+    .badge.warn{border-color:rgba(var(--warn),.5);color:rgb(var(--warn))}
+
+    .list{display:grid;gap:8px}
+    .list li{margin-left:1rem}
+
+    /* Projects */
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+    .filter{cursor:pointer}
+    .filter.active{background:rgba(var(--acc),.12);border-color:rgba(var(--acc),.6)}
+    .project{position:relative;overflow:hidden}
+    .project .tag{position:absolute;top:12px;right:12px}
+
+    /* Footer */
+    footer{padding:28px 24px;opacity:.8;display:flex;justify-content:center}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Award confetti button */
+    .confetti-btn{cursor:pointer}
+
+    @media (max-width: 880px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><div class="logo"></div><b>Keith Peck</b><span class="badge">CTE • CS Facilitator</span></div>
+      <div class="nav-links">
+        <a href="#about" class="btn">About</a>
+        <a href="#clubs" class="btn">Clubs</a>
+        <a href="#projects" class="btn">Projects</a>
+        <a href="#kent" class="btn">Kent SD</a>
+        <a href="#awards" class="btn">Awards</a>
+        <a href="#training" class="btn">Training</a>
+        <a href="#edu" class="btn">Education</a>
+        <a href="#refs" class="btn">References</a>
+        <button id="themeToggle" class="btn" aria-label="Toggle theme">🌗 Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="glass card reveal">
+        <h1 class="title">Educator • Facilitator • Pipeline Builder</h1>
+        <p class="subtitle">In the Puget Sound region, Keith Peck helps students and teachers thrive in Computer Science and Career & Technical Education, with a focus on equitable access and real‑world, hands‑on learning.</p>
+        <div class="chips">
+          <span class="chip">RSD: Hazen High School</span>
+          <span class="chip">CTE CS Facilitator</span>
+          <span class="chip">Advisor: FTC • Girls Who Code • WA TSA</span>
+        </div>
+        <div class="kpi">
+          <div class="item">
+            <div class="num">K‑12</div>
+            <div class="lbl">CS pipeline focus</div>
+          </div>
+          <div class="item">
+            <div class="num">2013→</div>
+            <div class="lbl">Teaching since</div>
+          </div>
+          <div class="item">
+            <div class="num">RSD</div>
+            <div class="lbl">Renton School District</div>
+          </div>
+        </div>
+      </div>
+      <aside class="portrait card reveal" aria-label="Abstract portrait placeholder">
+        <div>
+          <div style="font-size:52px">{}<span style="font-size:40px">;</span></div>
+          <div>CTE • CS</div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="reveal">
+      <h2 class="section-title">About & Focus</h2>
+      <p>Keith Peck is an experienced educator in the Puget Sound region specializing in <b>Career & Technical Education (CTE)</b> and <b>Computer Science</b>. In the <b>Renton School District</b>, he currently serves as the <b>CTE Computer Science Facilitator</b> and as a <b>CTE Computer Science Teacher at Hazen High School</b>. Since March 2023 he has additionally served as <b>Career & Technical Director</b> and <b>Principal Intern</b>. His work centers on <b>building a strong K‑12 CS pipeline</b> and <b>supporting educators</b> with practical, classroom‑ready technology integration.</p>
+    </section>
+
+    <section id="clubs" class="reveal">
+      <h2 class="section-title">Student Leadership & Clubs</h2>
+      <p class="section-sub">Advising and mentoring beyond the bell—cultivating leadership, teamwork, and technical mastery.</p>
+      <div class="grid cols-3">
+        <article class="card">
+          <h3>FIRST Tech Challenge (FTC)</h3>
+          <p>Keith advises Hazen High School's <b>FIRST Tech Challenge</b> team (CTSO equivalency), where students design, prototype, program, and iterate on competitive robots. The program emphasizes project management, documentation, and community outreach alongside engineering design.</p>
+          <div class="chips"><span class="badge">Robotics</span><span class="badge">Java/Kotlin</span><span class="badge">CAD</span></div>
+        </article>
+        <article class="card">
+          <h3>Girls Who Code (ASB Club)</h3>
+          <p>Through <b>Girls Who Code</b>, Keith helps create inclusive spaces where students—especially those historically underrepresented in tech—build confidence, explore CS pathways, and collaborate on projects with visible impact.</p>
+          <div class="chips"><span class="badge ok">Equity</span><span class="badge">Mentorship</span><span class="badge">Community</span></div>
+        </article>
+        <article class="card">
+          <h3>Washington TSA (CTSO)</h3>
+          <p>As a <b>WA Technology Student Association</b> advisor, he supports students in competitive events that blend design, engineering, programming, and leadership—helping them master deadlines, rubrics, and teamwork at regional and state levels.</p>
+          <div class="chips"><span class="badge">Leadership</span><span class="badge">Competitive Events</span><span class="badge">Design Thinking</span></div>
+        </article>
+      </div>
+      <p style="opacity:.8;margin-top:10px">Sources note his active advisory roles with FTC, Girls Who Code, and WA TSA (see <a href="#refs">References</a>).</p>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Student Projects</h2>
+      <p class="section-sub">Representative examples of the kinds of work students in Hazen's CS/CTE pathway undertake. <span class="badge warn">Illustrative — varies by year & cohort</span></p>
+      <div class="filters">
+        <span class="chip filter active" data-filter="all">All</span>
+        <span class="chip filter" data-filter="robotics">Robotics</span>
+        <span class="chip filter" data-filter="apps">Apps</span>
+        <span class="chip filter" data-filter="games">Games</span>
+        <span class="chip filter" data-filter="networking">Networking</span>
+        <span class="chip filter" data-filter="web">Web</span>
+      </div>
+      <div class="grid cols-3" id="projectGrid">
+        <article class="card project" data-tag="robotics">
+          <span class="badge tag">Robotics</span>
+          <h3>Autonomous FTC Robot</h3>
+          <p>Designing and programming an FTC robot with autonomous and tele‑op modes; using onboard sensors for path following and object detection; maintaining an engineering notebook.</p>
+        </article>
+        <article class="card project" data-tag="apps">
+          <span class="badge tag">Apps</span>
+          <h3>Campus Helper App</h3>
+          <p>A mobile app that streamlines club sign‑ups and event reminders; integrates push notifications and a simple Firebase backend for real‑time updates.</p>
+        </article>
+        <article class="card project" data-tag="games">
+          <span class="badge tag">Games</span>
+          <h3>Indie Game Jam</h3>
+          <p>Students plan, prototype, and ship a 2D game in a one‑week sprint—covering sprites, physics, and playtesting cycles, then presenting to peers and families.</p>
+        </article>
+        <article class="card project" data-tag="networking">
+          <span class="badge tag">Networking</span>
+          <h3>Home Lab & VLANs</h3>
+          <p>Building a small lab to practice subnetting and VLAN segmentation; configuring basic routing, DHCP, and monitoring with open‑source tools.</p>
+        </article>
+        <article class="card project" data-tag="web">
+          <span class="badge tag">Web</span>
+          <h3>Equity in CS Microsite</h3>
+          <p>A public‑facing website that curates resources and data visualizations on broadening participation in CS, paired with student‑authored reflections.</p>
+        </article>
+        <article class="card project" data-tag="apps">
+          <span class="badge tag">Apps</span>
+          <h3>Teacher Workflow Automations</h3>
+          <p>Utilities built with Java or Python to batch‑process grading exports and generate personalized feedback—modeled after real automations Keith built.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kent" class="reveal">
+      <h2 class="section-title">Kent School District (2013–2018)</h2>
+      <p>Before his current roles in Renton, Keith taught <b>Math</b>, <b>Business</b>, and <b>Computer Science</b> in the <b>Kent School District</b>. He led courses ranging from introductory programming and web design to applied business technology—laying the groundwork for the student‑centered, industry‑aligned approach he continues to champion.</p>
+      <ul class="list">
+        <li>Expanded course offerings aligned to student interest (e.g., networking & game programming).</li>
+        <li>Introduced workflow automations and data‑informed grading tools to improve efficiency.</li>
+        <li>Advised student organizations and supported competitive events tied to CTSOs.</li>
+      </ul>
+    </section>
+
+    <section id="awards" class="reveal">
+      <h2 class="section-title">Awards & Recognition</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Outstanding Employee (Secondary Teacher) — 2022</h3>
+          <p>Recognized by the Renton School District. In his remarks, Keith emphasized advancing CS for all students—especially marginalized groups—and reflected on how his identities as <b>neuro‑diverse, queer, and Filipino</b> inform his empathy and practice.</p>
+          <div class="chips">
+            <a class="badge" href="#refs">See source docs</a>
+            <button class="badge confetti-btn" id="confettiBtn" aria-label="Celebrate">🎉 Celebrate</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="training" class="reveal">
+      <h2 class="section-title">Training & PD for Educators</h2>
+      <p>Keith provides training on integrating technology into instruction, supporting teachers with CS pathways, robotics, and industry‑aligned curricula. He has presented through regional organizations and contributes to program evaluation and curriculum design.</p>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Topics</h3>
+          <ul class="list">
+            <li>CS across K‑12: pathways, standards alignment, and equity scaffolds.</li>
+            <li>Robotics & CTSO integration (FTC, TSA) in classroom contexts.</li>
+            <li>Teacher workflow automation (grading, roster sync, feedback tools).</li>
+            <li>New course development (game programming & networking).</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Affiliations & Contributions</h3>
+          <ul class="list">
+            <li>Presenter/Advisor: NCCE & WA Business Education Association (WE‑BAM).</li>
+            <li>CTE Program collaboration within Renton SD (RTCC participation).</li>
+            <li>Community engagement (e.g., IGNITE Worldwide panel at Hazen HS).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="edu" class="reveal">
+      <h2 class="section-title">Education & Professional Affiliations</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Higher Education</h3>
+          <ul class="list">
+            <li>University of Washington — undergraduate study (public info does not specify the exact degree on some profiles).</li>
+            <li>Jones International University — Business & Computer Science preparation (endors. coursework).</li>
+            <li>City University of Seattle — Graduate certification in Administration.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Professional Orgs</h3>
+          <ul class="list">
+            <li>Washington Technology Student Association (advisor)</li>
+            <li>Girls Who Code (advisor)</li>
+            <li>FIRST Tech Challenge (advisor/mentor)</li>
+            <li>WA Business Education Association</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <h2 class="section-title">Quick Q&A</h2>
+      <details class="card"><summary><b>Does Keith have a public portfolio site?</b></summary>
+        <p>As of the latest public info, most details are shared via district documents and professional conferences; no always‑on personal portfolio was found. See <a href="#refs">References</a>.</p>
+      </details>
+      <details class="card"><summary><b>What degree did he earn from the University of Washington?</b></summary>
+        <p>Public sources list the University of Washington in his education history. Some profiles do not name the specific degree; where unspecified publicly, this page does not infer details.</p>
+      </details>
+    </section>
+
+    <section id="refs" class="reveal">
+      <h2 class="section-title">References & Source Links</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>District & Council Docs</h3>
+          <ul class="list">
+            <li><a href="https://resources.finalsite.net/images/v1654103284/rentonschoolsus/njz7uzwpkddkqpmu2zsv/RTCC03292022.pdf" target="_blank" rel="noopener">RTCC Minutes — Mar 29, 2022 (award recognition)</a></li>
+            <li><a href="https://resources.finalsite.net/images/v1701910289/rentonschoolsus/nzkjoakp0wx9kbwr3akb/RTCC06062023.pdf" target="_blank" rel="noopener">RTCC Minutes — Jun 6, 2023 (role summary)</a></li>
+            <li><a href="https://resources.finalsite.net/images/v1727216405/rentonschoolsus/r7ygd7klsgqz4crykm16/RTC20240604.pdf" target="_blank" rel="noopener">RTCC Minutes — Jun 4, 2024 (CS facilitator work)</a></li>
+            <li><a href="https://resources.finalsite.net/images/v1751949526/rentonschoolsus/vlalt81vzx1yims1oqio/CTE-Program-Eval-2024-2025-Bus-Mktg.pdf" target="_blank" rel="noopener">CTE Program Evaluation 2024–25 (contributors list)</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Profiles & Organizations</h3>
+          <ul class="list">
+            <li><a href="https://www.linkedin.com/in/keithpeck" target="_blank" rel="noopener">LinkedIn — Keith Peck (Renton School District)</a></li>
+            <li><a href="https://conference.ncce.org/2024/program/search/detail_speaker.php?id=14609629" target="_blank" rel="noopener">NCCE Speaker Bio (advisor roles)</a></li>
+            <li><a href="https://conference.ncce.org/2024/program/search/detail_session.php?id=14604353" target="_blank" rel="noopener">NCCE Session (pipeline & CTSO)</a></li>
+            <li><a href="https://www.washingtontsa.org/" target="_blank" rel="noopener">Washington TSA</a></li>
+            <li><a href="https://x.com/TheRealHazenHS/status/1501974291440570368" target="_blank" rel="noopener">Hazen HS post — award shout‑out</a></li>
+            <li><a href="https://www.we-bam.org/professional-learning-conference-resources.html" target="_blank" rel="noopener">WA Business Education Association resources (session by Keith)</a></li>
+            <li><a href="https://www.igniteworldwide.org/2019/12/18/panel-at-hazen-high-school-2/" target="_blank" rel="noopener">IGNITE Worldwide — Hazen HS panel</a></li>
+            <li><a href="https://opengovpay.com/employer/wa/city-of-maple-valley/2019?page=3" target="_blank" rel="noopener">City of Maple Valley — Day Camp Manager (2019)</a></li>
+          </ul>
+        </article>
+      </div>
+      <p class="section-sub" style="margin-top:6px">Note: External links reflect publicly available information at the time of compilation.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> Keith Peck • This page uses embedded CSS & JavaScript only. • <span style="opacity:.8">AI‑assisted draft — please verify details.</span></small>
+  </footer>
+
+  <canvas id="confetti" style="position:fixed;inset:0;pointer-events:none"></canvas>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    function isLight(){return root.classList.contains('light')}
+    themeToggle.addEventListener('click', () => {
+      root.classList.toggle('light');
+      localStorage.setItem('theme', isLight()? 'light':'dark');
+    });
+    (function(){
+      const saved = localStorage.getItem('theme');
+      if(saved === 'light') root.classList.add('light');
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+    }, {threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Project filters
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filters.forEach(f=>f.addEventListener('click',()=>{
+      filters.forEach(x=>x.classList.remove('active'));
+      f.classList.add('active');
+      const tag = f.dataset.filter;
+      projects.forEach(p=>{
+        const show = tag === 'all' || p.dataset.tag === tag;
+        p.style.display = show ? 'block' : 'none';
+      });
+    }));
+
+    // Lightweight confetti when celebrating the award
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W,H; function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+    function burst(){
+      const colors = [
+        `rgb(${getComputedStyle(root).getPropertyValue('--acc')})`,
+        `rgb(${getComputedStyle(root).getPropertyValue('--ring')})`,
+        `rgb(${getComputedStyle(root).getPropertyValue('--acc-2')})`
+      ];
+      const pieces = Array.from({length:120}).map(()=>({
+        x: W/2, y: H/3, 
+        vx: (Math.random()*2-1)*6,
+        vy: Math.random()*-8-2,
+        g: .22+Math.random()*.06,
+        s: 4+Math.random()*4,
+        a: 1,
+        c: colors[Math.floor(Math.random()*colors.length)],
+        r: Math.random()*Math.PI
+      }));
+      let t = 0;
+      const anim = ()=>{
+        ctx.clearRect(0,0,W,H);
+        pieces.forEach(p=>{
+          p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += .08; p.a -= .007;
+          ctx.save(); ctx.globalAlpha = Math.max(p.a,0);
+          ctx.translate(p.x,p.y); ctx.rotate(p.r);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);
+          ctx.restore();
+        });
+        t++;
+        if(t<260) requestAnimationFrame(anim); else ctx.clearRect(0,0,W,H);
+      };
+      anim();
+    }
+    document.getElementById('confettiBtn').addEventListener('click', burst);
+  </script>
+</body>
+</html>
