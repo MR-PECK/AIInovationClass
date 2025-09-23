@@ -1,9 +1,867 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Management for Robotics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm and Supportive Earth Tones -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F4E3;
+            color: #2F2F2F;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #D36C4F;
+        }
+        .section-header {
+            color: #5D5C61;
+        }
+        .draggable {
+            cursor: grab;
+        }
+        .draggable:active {
+            cursor: grabbing;
+        }
+        .drop-zone {
+            min-height: 150px;
+            border-style: dashed;
+            border-color: #A2A2A2;
+            transition: background-color 0.3s ease;
+        }
+        .drop-zone.over {
+            background-color: #EDE8D4;
+        }
+        /* Custom styles for Kanban card colors */
+        .card-todo { background-color: #E2E8F0; } /* Tailwind: slate-200 */
+        .card-in-progress { background-color: #FEF3C7; } /* Tailwind: amber-100 */
+        .card-testing { background-color: #D1FAE5; } /* Tailwind: emerald-100 */
+        .card-done { background-color: #E0E7FF; } /* Tailwind: indigo-100 */
+        
+        /* Visually hidden but accessible */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        /* High-contrast button styles for accessibility */
+        .button-primary {
+            background-color: #BF5E43;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+            transition-duration: 300ms;
+        }
+        .button-primary:hover {
+            background-color: #A34F35;
+        }
+        .button-secondary {
+            background-color: #4CAF50;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+            transition-duration: 300ms;
+        }
+        .button-secondary:hover {
+            background-color: #439c46;
+        }
 
+        /* Day 4: 4 Corners Animation */
+        @keyframes pulse-shadow {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(0, 0, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+        }
+        .pulse-you {
+            animation: pulse-shadow 2s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Skip to main content link for screen reader users -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-black focus:p-3 focus:rounded-lg">Skip to main content</a>
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center" aria-label="Main Navigation">
+            <h1 class="text-xl font-bold text-gray-800">Robotics Program Management</h1>
+            <div class="space-x-4 md:space-x-8 flex-wrap flex" role="list">
+                <div role="listitem"><a href="#day1" class="nav-link text-gray-600 font-medium">Day 1</a></div>
+                <div role="listitem"><a href="#day2" class="nav-link text-gray-600 font-medium">Day 2</a></div>
+                <div role="listitem"><a href="#day3" class="nav-link text-gray-600 font-medium">Day 3</a></div>
+                <div role="listitem"><a href="#day4" class="nav-link text-gray-600 font-medium">Day 4</a></div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container mx-auto px-6 py-12" role="main">
+
+        <section id="day1" class="mb-24" aria-labelledby="day1-heading">
+            <h2 id="day1-heading" class="section-header text-4xl font-bold mb-4">Day 1: Teams & Personality Types</h2>
+            <p class="max-w-4xl mx-auto text-lg text-gray-600 mb-12 text-center">Effective teams understand how different personalities contribute to a project's success. This section will help you explore your own strengths and how they fit into a team. Start by choosing a test below to discover your personality type.</p>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4 text-center">Choose Your Personality Test</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <a href="https://personality.co/personality-test" target="_blank" rel="noopener noreferrer" class="bg-gray-100 p-6 rounded-lg shadow-sm hover:bg-gray-200 transition-colors flex flex-col items-center text-center" aria-label="Personality.co Test, opens in a new tab">
+                        <span class="text-5xl" aria-hidden="true">🧭</span>
+                        <h4 class="font-bold text-lg mt-2">Personality.co Test</h4>
+                        <p class="text-sm text-gray-600">Explore your preferences with this classic personality assessment.</p>
+                    </a>
+                    <a href="https://www.truity.com/test/enneagram-personality-test" target="_blank" rel="noopener noreferrer" class="bg-gray-100 p-6 rounded-lg shadow-sm hover:bg-gray-200 transition-colors flex flex-col items-center text-center" aria-label="Enneagram Test, opens in a new tab">
+                        <span class="text-5xl" aria-hidden="true">➗</span>
+                        <h4 class="font-bold text-lg mt-2">Enneagram Test</h4>
+                        <p class="text-sm text-gray-600">Discover your core motivations and fears with the Enneagram.</p>
+                    </a>
+                    <a href="https://www.careerfitter.com/free_test/careerbuilder/test" target="_blank" rel="noopener noreferrer" class="bg-gray-100 p-6 rounded-lg shadow-sm hover:bg-gray-200 transition-colors flex flex-col items-center text-center" aria-label="Career Aptitude Test, opens in a new tab">
+                        <span class="text-5xl" aria-hidden="true">👷</span>
+                        <h4 class="font-bold text-lg mt-2">Career Aptitude Test</h4>
+                        <p class="text-sm text-gray-600">Learn which career fields align with your interests and skills.</p>
+                    </a>
+                </div>
+                
+                <hr class="my-8" aria-hidden="true">
+
+                <h3 class="text-2xl font-bold mb-4 text-center">Find Your Robotics Role</h3>
+                <p class="text-gray-700 mb-4 text-center max-w-2xl mx-auto">Once you've completed a test, use your result to find a role that might be a great fit for you on a robotics team.</p>
+                
+                <div class="max-w-md mx-auto">
+                    <label for="personality-type" class="block text-gray-700 font-semibold mb-2">Select Your Personality Type (e.g., from Myers-Briggs or similar):</label>
+                    <select id="personality-type" class="w-full p-2 border rounded-lg shadow-sm bg-white" aria-describedby="role-description">
+                        <option value="">-- Choose your type --</option>
+                        <optgroup label="Myers-Briggs Types">
+                            <option value="INTJ">INTJ (Architect)</option>
+                            <option value="INTP">INTP (Logician)</option>
+                            <option value="ENTJ">ENTJ (Commander)</option>
+                            <option value="ENTP">ENTP (Debater)</option>
+                            <option value="INFJ">INFJ (Advocate)</option>
+                            <option value="INFP">INFP (Mediator)</option>
+                            <option value="ENFJ">ENFJ (Protagonist)</option>
+                            <option value="ENFP">ENFP (Campaigner)</option>
+                            <option value="ISTJ">ISTJ (Logistician)</option>
+                            <option value="ISFJ">ISFJ (Defender)</option>
+                            <option value="ESTJ">ESTJ (Executive)</option>
+                            <option value="ESFJ">ESFJ (Consul)</option>
+                            <option value="ISTP">ISTP (Virtuoso)</option>
+                            <option value="ISFP">ISFP (Adventurer)</option>
+                            <option value="ESTP">ESTP (Entrepreneur)</option>
+                            <option value="ESFP">ESFP (Entertainer)</option>
+                        </optgroup>
+                        <optgroup label="Enneagram Types">
+                            <option value="Type 1">Type 1 (The Reformer)</option>
+                            <option value="Type 2">Type 2 (The Helper)</option>
+                            <option value="Type 3">Type 3 (The Achiever)</option>
+                            <option value="Type 4">Type 4 (The Individualist)</option>
+                            <option value="Type 5">Type 5 (The Investigator)</option>
+                            <option value="Type 6">Type 6 (The Loyalist)</option>
+                            <option value="Type 7">Type 7 (The Enthusiast)</option>
+                            <option value="Type 8">Type 8 (The Challenger)</option>
+                            <option value="Type 9">Type 9 (The Peacemaker)</option>
+                        </optgroup>
+                        <option value="other">Other / Not Listed</option>
+                    </select>
+                </div>
+
+                <div id="role-result-container" class="hidden mt-6 bg-gray-50 p-6 rounded-lg shadow-md text-center" aria-live="polite">
+                    <h4 id="role-title" class="text-xl font-semibold mb-2"></h4>
+                    <p id="role-description" class="text-gray-600"></p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md mt-6">
+                    <h3 class="text-2xl font-bold mb-4 text-center">Reflect on Your Learning</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label for="day1-reflection1" class="block text-gray-700 font-semibold mb-2">Based on your test result, how do you think your personality type would contribute to a robotics team's success?</label>
+                            <textarea id="day1-reflection1" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                        </div>
+                        <div>
+                            <label for="day1-reflection2" class="block text-gray-700 font-semibold mb-2">What is one challenge you might face when working with a team member who has a very different personality type from yours, and how would you handle it?</label>
+                            <textarea id="day1-reflection2" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="saveDayContent('day1')" class="px-6 py-3 button-secondary">Save Day 1 Work</button>
+            </div>
+        </section>
+
+        <section id="day2" class="mb-24" aria-labelledby="day2-heading">
+            <h2 id="day2-heading" class="section-header text-4xl font-bold mb-4">Day 2: Robotics Team Roles</h2>
+            <p class="max-w-4xl mx-auto text-lg text-gray-600 mb-12 text-center">A successful robotics team is built on specialized roles. Each role has unique responsibilities that contribute to the overall project. Explore some of the key roles below.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <div class="text-5xl mb-4" aria-hidden="true">🤖</div>
+                    <h3 class="text-xl font-bold mb-2">Project Manager</h3>
+                    <p class="text-gray-600 mb-4 text-left">The Project Manager is the leader who oversees the entire project from start to finish. They are responsible for setting goals, creating a timeline, assigning tasks, and ensuring the team stays on track and within budget. This role requires strong communication, organizational skills, and a clear understanding of the project's overall vision.</p>
+                    <div class="mt-auto flex flex-col space-y-2">
+                        <a href="https://gm0.org/en/latest/docs/useful-resources.html#team-management" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 1, opens in a new tab">Resources 1</a>
+                        <a href="https://www.ignitepathways.org/post/team-organization-and-project-management" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 2, opens in a new tab">Resources 2</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <div class="text-5xl mb-4" aria-hidden="true">📈</div>
+                    <h3 class="text-xl font-bold mb-2">Business & Marketing</h3>
+                    <p class="text-gray-600 mb-4 text-left">This team manages the public presence, finances, and community outreach. Their tasks include creating a budget, securing sponsorships, running social media accounts, and documenting the team's journey. Skills like persuasive writing, financial literacy, and social savviness are essential for this role.</p>
+                    <div class="mt-auto flex flex-col space-y-2">
+                        <a href="https://www.firstinspires.org/resource-library/fundraising-toolkit" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 1, opens in a new tab">Resources 1</a>
+                        <a href="https://www.firstinspires.org/resource-library/ftc/team-management-resources" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 2, opens in a new tab">Resources 2</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <div class="text-5xl mb-4" aria-hidden="true">⚙️</div>
+                    <h3 class="text-xl font-bold mb-2">Fabrication & Design</h3>
+                    <p class="text-gray-600 mb-4 text-left">The Fabrication & Design team is responsible for the physical creation of the robot. They design the chassis and other components using CAD software, build the robot, and troubleshoot mechanical issues. This role requires a knack for hands-on problem-solving, attention to detail, and a good understanding of physics and engineering principles.</p>
+                    <div class="mt-auto flex flex-col space-y-2">
+                        <a href="https://gm0.org/en/latest/docs/design-skills/index.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 1, opens in a new tab">Resources 1</a>
+                        <a href="https://gm0.org/en/latest/docs/common-mechanisms/index.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 2, opens in a new tab">Resources 2</a>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col items-center text-center">
+                    <div class="text-5xl mb-4" aria-hidden="true">💻</div>
+                    <h3 class="text-xl font-bold mb-2">Programming</h3>
+                    <p class="text-gray-600 mb-4 text-left">The Programming team writes the code that brings the robot to life. They are responsible for writing autonomous routines, creating teleoperated controls, and integrating all the robot's sensors and actuators. This role requires strong logical thinking, problem-solving skills, and a passion for coding.</p>
+                    <div class="mt-auto flex flex-col space-y-2">
+                        <a href="https://gm0.org/en/latest/docs/software/index.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 1, opens in a new tab">Resources 1</a>
+                        <a href="https://www.firstinspires.org/resource-library/ftc/technology-information-and-resources" target="_blank" rel="noopener noreferrer" class="px-4 py-2 button-primary" aria-label="Resources 2, opens in a new tab">Resources 2</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-4xl mx-auto mt-12">
+                <h3 class="text-2xl font-bold mb-4 text-center">Reflect on Your Learning</h3>
+                <p class="text-gray-700 mb-4 text-center">Use the space below to write down your thoughts and key takeaways from today's lesson.</p>
+                <div class="space-y-6">
+                    <div>
+                        <label for="reflection1" class="block text-gray-700 font-semibold mb-2">What are two new things you learned about robotics roles and their importance?</label>
+                        <textarea id="reflection1" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                    </div>
+                    <div>
+                        <label for="reflection2" class="block text-sm font-semibold text-gray-700 mb-2">Which role seems most interesting to you, and what skills do you think you have that would make you a good fit?</label>
+                        <textarea id="reflection2" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="saveDayContent('day2')" class="px-6 py-3 button-secondary">Save Day 2 Work</button>
+            </div>
+        </section>
+
+        <section id="day3" class="mb-24" aria-labelledby="day3-heading">
+            <h2 id="day3-heading" class="section-header text-4xl font-bold mb-4">Day 3: Project Management Methodologies</h2>
+            <p class="max-w-4xl mx-auto text-lg text-gray-600 mb-12 text-center">Today you will learn about different ways to manage a project. Watch the videos and then complete the interactive worksheets right here.</p>
+            
+            <!-- Pop-up message container -->
+            <div id="status-message" class="fixed top-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-center px-6 py-3 rounded-full shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none z-50" role="status" aria-live="polite"></div>
+
+            <div class="space-y-12">
+                <div role="region" aria-labelledby="part1-heading">
+                    <h3 id="part1-heading" class="text-2xl font-bold mb-4">Part 1: Agile vs. Waterfall</h3>
+                    <iframe class="w-full aspect-video rounded-lg shadow-lg mb-6" src="https://www.youtube.com/embed/x2LE3FKGEkA" frameborder="0" allowfullscreen title="Video on Agile vs. Waterfall Methodologies"></iframe>
+                    <div class="bg-white p-6 rounded-lg shadow-lg space-y-4">
+                        <label for="question1-response" class="text-gray-700 font-semibold">1. If you were building a robot for the FTC competition and the game rules suddenly changed midway through T1, which approach would handle change better. Why?</label>
+                        <textarea id="question1-response" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                        <label for="question2-response" class="text-gray-700 font-semibold">2. What risks could a team face if they only tested their robot at the very end of the season (Waterfall) instead of testing small parts regularly (Agile)?</label>
+                        <textarea id="question2-response" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                        <label for="question3-response" class="text-gray-700 font-semibold">3. How might team communication be different in Robotics A if we used Agile vs. if we used Waterfall? Which approach would you prefer to use and why?</label>
+                        <textarea id="question3-response" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <div role="region" aria-labelledby="part2-heading">
+                    <h3 id="part2-heading" class="text-2xl font-bold mb-4">Part 2: Kanban Board</h3>
+                    <iframe class="w-full aspect-video rounded-lg shadow-lg mb-6" src="https://www.youtube.com/embed/KeukwUyLZdg" frameborder="0" allowfullscreen title="Video on Kanban Boards"></iframe>
+                    <div class="bg-white p-6 rounded-lg shadow-lg space-y-4">
+                        <label for="kanban-q1" class="text-gray-700 font-semibold">1. Why might a visual board be more effective than a simple to-do list for a Robotics team working on the FTC competition?</label>
+                        <textarea id="kanban-q1" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                        <p class="text-gray-700 font-semibold">2. You're a project manager, I need this project to be broken down into 4 stages, including TO DO, what would you name the other 3?</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <label for="stage2" class="sr-only">Stage 2 Name</label>
+                            <input type="text" id="stage2" placeholder="Stage 2 Name" class="p-2 border rounded-lg w-full">
+                            <label for="stage3" class="sr-only">Stage 3 Name</label>
+                            <input type="text" id="stage3" placeholder="Stage 3 Name" class="p-2 border rounded-lg w-full">
+                            <label for="stage4" class="sr-only">Stage 4 Name</label>
+                            <input type="text" id="stage4" placeholder="Stage 4 Name" class="p-2 border rounded-lg w-full">
+                        </div>
+                        <p class="text-gray-700 font-semibold mt-4">3. Use the interactive Kanban board below to practice organizing tasks.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4" role="application" aria-roledescription="Interactive Kanban Board">
+                            <div id="todo" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="todo" role="group" aria-labelledby="todo-heading">
+                                <h4 id="todo-heading" class="font-bold text-lg mb-2 text-center text-gray-800">TO DO</h4>
+                                <div class="flex gap-2 mb-2">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
+                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to TO DO column">Add</button>
+                                </div>
+                                <!-- Initial draggable tasks moved here by JS -->
+                            </div>
+                            <div id="in-progress" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="in-progress" role="group" aria-labelledby="in-progress-heading">
+                                <h4 id="in-progress-heading" class="font-bold text-lg mb-2 text-center text-gray-800">IN PROGRESS</h4>
+                                <div class="flex gap-2 mb-2">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
+                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to IN PROGRESS column">Add</button>
+                                </div>
+                            </div>
+                            <div id="testing" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="testing" role="group" aria-labelledby="testing-heading">
+                                <h4 id="testing-heading" class="font-bold text-lg mb-2 text-center text-gray-800">TESTING</h4>
+                                <div class="flex gap-2 mb-2">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
+                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to TESTING column">Add</button>
+                                </div>
+                            </div>
+                            <div id="done" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="done" role="group" aria-labelledby="done-heading">
+                                <h4 id="done-heading" class="font-bold text-lg mb-2 text-center text-gray-800">DONE</h4>
+                                <div class="flex gap-2 mb-2">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
+                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to DONE column">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div role="region" aria-labelledby="part3-heading">
+                    <h3 id="part3-heading" class="text-2xl font-bold mb-4">Part 3: User Stories</h3>
+                    <iframe class="w-full aspect-video rounded-lg shadow-lg mb-6" src="https://www.youtube.com/embed/7hoGqhb6qAs" frameborder="0" allowfullscreen title="Video on User Stories"></iframe>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-700 mb-4">Write 3 user stories for our FTC robot. Use the format below.</p>
+                        <form id="user-story-form" class="space-y-4">
+                            <div>
+                                <label for="user" class="block text-gray-600 mb-1">As a [type of user],</label>
+                                <input type="text" id="user" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label for="goal" class="block text-gray-600 mb-1">I want [some goal]</label>
+                                <input type="text" id="goal" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label for="benefit" class="block text-gray-600 mb-1">so that [some reason/benefit]</label>
+                                <input type="text" id="benefit" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <button type="submit" class="w-full px-4 py-2 button-primary">Create User Story</button>
+                        </form>
+                        <div id="user-story-output" class="mt-4 space-y-2" aria-live="polite"></div>
+                        <label for="user-story-reflection" class="block text-gray-700 font-semibold mt-6">How does breaking down a project into user stories help the team? What are the benefits for a programmer and a designer?</label>
+                        <textarea id="user-story-reflection" class="w-full p-2 border rounded-lg resize-y mt-2" rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="saveDayContent('day3')" class="px-6 py-3 button-secondary">Save Day 3 Work</button>
+            </div>
+        </section>
+
+        <section id="day4" class="mb-24 text-center" aria-labelledby="day4-heading">
+            <h2 id="day4-heading" class="section-header text-4xl font-bold mb-4">Day 4: Putting It All Together</h2>
+            <p class="max-w-4xl mx-auto text-lg text-gray-600 mb-12">Now it's time to form teams and apply what you've learned. You will use a method called "4 Corners" to find your partner and then set up a Trello board to manage your new project.</p>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg inline-block">
+                <h3 class="text-2xl font-bold mb-4">The 4 Corners Team Formation</h3>
+                <div class="relative w-96 h-96 mx-auto" aria-hidden="true">
+                    <div class="absolute top-0 left-0 w-1/2 h-1/2 flex items-center justify-center bg-blue-200 rounded-tl-xl text-center p-4 font-bold text-sm">Corner 1: Project Manager</div>
+                    <div class="absolute top-0 right-0 w-1/2 h-1/2 flex items-center justify-center bg-red-200 rounded-tr-xl text-center p-4 font-bold text-sm">Corner 2: Fabrication</div>
+                    <div class="absolute bottom-0 left-0 w-1/2 h-1/2 flex items-center justify-center bg-green-200 rounded-bl-xl text-center p-4 font-bold text-sm">Corner 3: Programming</div>
+                    <div class="absolute bottom-0 right-0 w-1/2 h-1/2 flex items-center justify-center bg-yellow-200 rounded-br-xl text-center p-4 font-bold text-sm">Corner 4: Business/Marketing</div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="relative w-full h-full">
+                            <div class="absolute w-full h-px bg-gray-400 top-1/2 -mt-px"></div>
+                            <div class="absolute w-px h-full bg-gray-400 left-1/2 -ml-px"></div>
+                            <div class="absolute top-1/2 left-1/2 -mt-4 -ml-4 w-8 h-8 rounded-full bg-gray-500 text-white flex items-center justify-center text-sm font-bold pulse-you">You</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 text-gray-600">You will pair with the person at the <strong>diagonal</strong> corner to form a group of two. </p>
+            </div>
+            
+            <!-- Team Member Section -->
+            <div class="mt-12 bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-left">
+                <h3 class="text-2xl font-bold mb-4">Record Your Team Members</h3>
+                <p class="text-gray-600 mb-6">List the names and roles for each member of your newly formed team below.</p>
+                <div id="team-members-form" class="space-y-6">
+                    <div>
+                        <label for="member1-name" class="block text-gray-700 font-semibold mb-2">Team Member 1</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="member1-name" class="p-2 border rounded-lg w-full" placeholder="Name">
+                            <label for="member1-role" class="sr-only">Team Member 1 Role</label>
+                            <input type="text" id="member1-role" class="p-2 border rounded-lg w-full" placeholder="Role">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="member2-name" class="block text-gray-700 font-semibold mb-2">Team Member 2</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="member2-name" class="p-2 border rounded-lg w-full" placeholder="Name">
+                            <label for="member2-role" class="sr-only">Team Member 2 Role</label>
+                            <input type="text" id="member2-role" class="p-2 border rounded-lg w-full" placeholder="Role">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="member3-name" class="block text-gray-700 font-semibold mb-2">Team Member 3</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="member3-name" class="p-2 border rounded-lg w-full" placeholder="Name">
+                            <label for="member3-role" class="sr-only">Team Member 3 Role</label>
+                            <input type="text" id="member3-role" class="p-2 border rounded-lg w-full" placeholder="Role">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="member4-name" class="block text-gray-700 font-semibold mb-2">Team Member 4</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="member4-name" class="p-2 border rounded-lg w-full" placeholder="Name">
+                            <label for="member4-role" class="sr-only">Team Member 4 Role</label>
+                            <input type="text" id="member4-role" class="p-2 border rounded-lg w-full" placeholder="Role">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-4">Your Team's Kanban Board</h3>
+                <p class="text-gray-600 mb-4">Your team will use a Trello Kanban board to organize your tasks for the next two weeks. Click the link below to get started and clone your board.</p>
+                <a href="https://trello.com/templates/engineering/kanban-template-LGHXvZNL" target="_blank" rel="noopener noreferrer" class="px-6 py-3 button-primary">Go to Trello<span class="sr-only">, opens in a new tab</span></a>
+            </div>
+
+            <!-- New section for Day 4 additions -->
+            <div class="mt-12 bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-left">
+                <h3 class="text-2xl font-bold mb-4">Sprint 1 Task Examples</h3>
+                <p class="text-gray-600 mb-4">Here are some example tasks that a new FTC robotics team might add to their Kanban board for the first two-week sprint:</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 mb-6">
+                    <li><strong>To Do:</strong> Review and summarize game rules, brainstorm and sketch initial robot concepts, create a first-draft team meeting schedule.</li>
+                    <li><strong>In Progress:</strong> Begin CAD for the robot chassis, wire the control hub, start assembling the basic drive train, write basic code to test motor functionality.</li>
+                    <li><strong>Done:</strong> Finalize and document team roles, register the team for the first competition, establish a team communication plan.</li>
+                </ul>
+
+                <h3 class="text-2xl font-bold mb-4">Reflection Questions</h3>
+                <p class="text-gray-600 mb-4">Think about what you've learned and how you can apply it. Discuss these with your team:</p>
+                <div class="space-y-4">
+                    <label for="reflect-q1" class="text-gray-700 font-semibold">1. What was the most challenging part of planning your first sprint, and how did you overcome it?</label>
+                    <textarea id="reflect-q1" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                    <label for="reflect-q2" class="text-gray-700 font-semibold">2. How did using a Kanban board help you visualize the team's progress and identify potential roadblocks?</label>
+                    <textarea id="reflect-q2" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                    <label for="reflect-q3" class="text-gray-700 font-semibold">3. What are some ways you can improve communication and collaboration for the next sprint?</label>
+                    <textarea id="reflect-q3" class="w-full p-2 border rounded-lg resize-y" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-center">
+                <button onclick="saveDayContent('day4')" class="px-6 py-3 button-secondary">Save Day 4 Work</button>
+            </div>
+        </section>
+
+        <!-- New section for combining all work -->
+        <section id="combine-work" class="mb-24" aria-labelledby="combine-heading">
+            <h2 id="combine-heading" class="section-header text-4xl font-bold mb-4 text-center">Combine All Your Work</h2>
+            <p class="max-w-4xl mx-auto text-lg text-gray-600 mb-12 text-center">Upload the text files you saved for each day to combine them into one final document for your records.</p>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-xl mx-auto space-y-6">
+                <div>
+                    <label for="student-name" class="block text-gray-700 font-semibold mb-2">Your Name</label>
+                    <input type="text" id="student-name" class="w-full p-2 border rounded-lg" placeholder="Enter your name">
+                </div>
+                
+                <div class="space-y-4">
+                    <p class="font-semibold text-gray-700">Select which days to include in your report:</p>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="include-day1" checked class="form-checkbox h-5 w-5 text-green-600 rounded">
+                        <label for="include-day1" class="text-gray-700">Day 1: Teams & Personality Types</label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="include-day2" checked class="form-checkbox h-5 w-5 text-green-600 rounded">
+                        <label for="include-day2" class="text-gray-700">Day 2: Robotics Team Roles</label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="include-day3" checked class="form-checkbox h-5 w-5 text-green-600 rounded">
+                        <label for="include-day3" class="text-gray-700">Day 3: Project Management Methodologies</label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="include-day4" checked class="form-checkbox h-5 w-5 text-green-600 rounded">
+                        <label for="include-day4" class="text-gray-700">Day 4: Putting It All Together</label>
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="day1-file" class="block text-gray-700 font-semibold mb-2">Upload Day 1 Work (text file)</label>
+                    <input type="file" id="day1-file" accept=".txt" class="w-full">
+                </div>
+                <div>
+                    <label for="day2-file" class="block text-gray-700 font-semibold mb-2">Upload Day 2 Work (text file)</label>
+                    <input type="file" id="day2-file" accept=".txt" class="w-full">
+                </div>
+                <div>
+                    <label for="day3-file" class="block text-gray-700 font-semibold mb-2">Upload Day 3 Work (text file)</label>
+                    <input type="file" id="day3-file" accept=".txt" class="w-full">
+                </div>
+                <div>
+                    <label for="day4-file" class="block text-gray-700 font-semibold mb-2">Upload Day 4 Work (text file)</label>
+                    <input type="file" id="day4-file" accept=".txt" class="w-full">
+                </div>
+                <button id="combine-button" class="w-full px-6 py-3 button-secondary">Combine and Download Final Report</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const roleData = {
+                // Myers-Briggs Types
+                INTJ: { title: 'Your Potential Role: Project Manager', description: 'As an INTJ, you are strategic and thrive on creating and executing long-term plans. This makes you a natural fit for the Project Manager role, where you can oversee the entire project and ensure all parts come together seamlessly.' },
+                INTP: { title: 'Your Potential Role: Programmer', description: 'As an INTP, you are logical and enjoy solving complex problems. Your knack for creative solutions and systems thinking makes you an excellent candidate for the Programming role.' },
+                ENTJ: { title: 'Your Potential Role: Project Manager', description: 'As an ENTJ, you are a born leader and excel at organizing people and resources to achieve a goal. Your skills in communication and delegation are perfect for leading the team as a Project Manager.' },
+                ENTP: { title: 'Your Potential Role: Programmer or Design', description: 'As an ENTP, you are innovative and love a good challenge. Your talent for brainstorming and thinking outside the box makes you great for solving complex programming or design problems.' },
+                INFJ: { title: 'Your Potential Role: Business & Marketing', description: 'As an INFJ, you have a clear vision and are highly empathetic. These traits make you great for crafting the team’s story, managing public relations, and ensuring the team\'s mission is well-communicated.' },
+                INFP: { title: 'Your Potential Role: Design', description: 'As an INFP, you are creative and value authenticity. Your artistic and imaginative nature makes you a great fit for the Design role, focusing on aesthetics and user experience.' },
+                ENFJ: { title: 'Your Potential Role: Business & Marketing', description: 'As an ENFJ, you are a natural motivator and enjoy helping others succeed. Your charisma and ability to connect with people make you ideal for Business and Marketing, securing sponsorships and building community relations.' },
+                ENFP: { title: 'Your Potential Role: Design & Marketing', description: 'As an ENFP, you are creative, enthusiastic, and great at connecting with people. These skills make you a perfect fit for the Design and Marketing roles, where you can help make the robot look and feel great, and tell the team\'s story.' },
+                ISTJ: { title: 'Your Potential Role: Fabrication or Project Manager', description: 'As an ISTJ, you are reliable and methodical. Your attention to detail and ability to follow a plan makes you an essential member of the Fabrication team, ensuring every part is built correctly. You could also be a very organized Project Manager.' },
+                ISFJ: { title: 'Your Potential Role: Fabrication & Design', description: 'As an ISFJ, you are practical, organized, and focused on getting the details right. Your methodical and caring nature makes you an invaluable member of the Fabrication and Design team, ensuring the robot is built to last.' },
+                ESTJ: { title: 'Your Potential Role: Project Manager', description: 'As an ESTJ, you are an excellent organizer and manager. Your natural leadership and ability to coordinate tasks efficiently make you a fantastic Project Manager who can keep the team on schedule.' },
+                ESFJ: { title: 'Your Potential Role: Business & Marketing', description: 'As an ESFJ, you are cooperative and social. You are great at bringing people together and building consensus, making you a strong contributor to the Business and Marketing team, especially in outreach.' },
+                ISTP: { title: 'Your Potential Role: Fabrication or Programmer', description: 'As an ISTP, you are a hands-on problem-solver who enjoys tinkering. Your practical skills and ability to analyze and troubleshoot systems make you a key member of the Fabrication and Programming teams.' },
+                ISFP: { title: 'Your Potential Role: Design', description: 'As an ISFP, you are artistic and flexible. You are perfect for the Design team, helping to create a robot that is not only functional but also aesthetically pleasing.' },
+                ESTP: { title: 'Your Potential Role: Fabrication', description: 'As an ESTP, you are action-oriented and great at hands-on tasks. Your ability to think on your feet and solve problems in real-time makes you a key member of the Fabrication team, especially when a quick fix is needed on the fly.' },
+                ESFP: { title: 'Your Potential Role: Marketing', description: 'As an ESFP, you are energetic and enjoy being in the spotlight. You are a great fit for Marketing, helping to present the team and the robot with enthusiasm and flair.' },
+                // Enneagram Types
+                'Type 1': { title: 'Your Potential Role: Fabrication or Programming', description: 'As a Type 1, you are a perfectionist who strives for excellence. This makes you invaluable to the Fabrication and Programming teams, where you will ensure every detail is precise and correct.' },
+                'Type 2': { title: 'Your Potential Role: Business & Marketing', description: 'As a Type 2, you are helpful and relationship-oriented. You are perfect for the Business and Marketing role, where you can build strong relationships with sponsors and community members.' },
+                'Type 3': { title: 'Your Potential Role: Project Manager or Business & Marketing', description: 'As a Type 3, you are driven and goal-oriented. You excel at achieving targets, making you a natural fit for either the Project Manager or Business and Marketing roles.' },
+                'Type 4': { title: 'Your Potential Role: Design', description: 'As a Type 4, you are creative and unique. You are great at bringing new ideas to the table, making you an asset to the Design team.' },
+                'Type 5': { title: 'Your Potential Role: Programming', description: 'As a Type 5, you are an insightful investigator who loves to learn. You are a perfect match for the Programming team, where you can dive deep into complex code and systems.' },
+                'Type 6': { title: 'Your Potential Role: Fabrication or Project Manager', description: 'As a Type 6, you are loyal and responsible. You are a reliable team member who can be counted on to complete tasks, making you great for both the Fabrication and Project Manager roles.' },
+                'Type 7': { title: 'Your Potential Role: Design or Marketing', description: 'As a Type 7, you are an enthusiastic and optimistic visionary. Your energy is contagious, making you a great asset to the Design and Marketing teams, where you can generate new ideas.' },
+                'Type 8': { title: 'Your Potential Role: Project Manager or Fabrication', description: 'As a Type 8, you are a strong leader who is direct and decisive. You are a natural for a Project Manager role, and your protective nature makes you perfect for leading the Fabrication team.' },
+                'Type 9': { title: 'Your Potential Role: Any Role', description: 'As a Type 9, you are a peacemaker who helps keep the team harmonious. Your cooperative nature makes you a valuable member of any team, and you can fill any role as needed.' },
+                other: { title: 'Consider All Roles!', description: 'Personality tests offer a good starting point, but a great robotics team needs all kinds of people. Explore all the roles in the next section to find one that fits your interests and skills!' }
+            };
+            
+            const personalitySelect = document.getElementById('personality-type');
+            const roleResultContainer = document.getElementById('role-result-container');
+            const roleTitle = document.getElementById('role-title');
+            const roleDescription = document.getElementById('role-description');
+
+            personalitySelect.addEventListener('change', (e) => {
+                const type = e.target.value;
+                const result = roleData[type] || roleData['other'];
+                roleTitle.textContent = result.title;
+                roleDescription.textContent = result.description;
+                roleResultContainer.classList.remove('hidden');
+            });
+
+            const userStoryForm = document.getElementById('user-story-form');
+            const userStoryOutput = document.getElementById('user-story-output');
+            userStoryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const user = document.getElementById('user').value;
+                const goal = document.getElementById('goal').value;
+                const benefit = document.getElementById('benefit').value;
+                
+                const story = `As a ${user}, I want to ${goal} so that ${benefit}`;
+                
+                const p = document.createElement('p');
+                p.textContent = story;
+                p.className = 'p-3 bg-gray-50 rounded-lg shadow-sm text-gray-800';
+                userStoryOutput.appendChild(p);
+
+                userStoryForm.reset();
+            });
+
+            // Kanban board logic
+            const initialTasks = [
+                { text: 'Design chassis', status: 'todo' },
+                { text: 'Write driver code', status: 'todo' },
+                { text: 'Research motors', status: 'todo' }
+            ];
+
+            const kanbanTasks = new Map();
+            const statusMessage = document.getElementById('status-message');
+            const statusColors = {
+                'todo': 'card-todo',
+                'in-progress': 'card-in-progress',
+                'testing': 'card-testing',
+                'done': 'card-done'
+            };
+            const statusMessages = {
+                'in-progress': 'The task is now being worked on!',
+                'testing': 'The task is ready for testing!',
+                'done': 'The task is complete! Great job!',
+                'todo': 'The task has been moved back to the to-do list.'
+            };
+
+            function showMessage(message) {
+                statusMessage.textContent = message;
+                statusMessage.classList.remove('opacity-0');
+                statusMessage.classList.add('opacity-100');
+                
+                setTimeout(() => {
+                    statusMessage.classList.remove('opacity-100');
+                    statusMessage.classList.add('opacity-0');
+                }, 3000); // Message disappears after 3 seconds
+            }
+
+            function createTaskCard(text, status) {
+                const id = Date.now().toString();
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-lg shadow-sm draggable ${statusColors[status]} flex justify-between items-center`;
+                card.draggable = true;
+                card.dataset.status = status;
+                card.dataset.id = id;
+                card.setAttribute('role', 'option');
+                card.setAttribute('aria-grabbed', 'false');
+                card.setAttribute('aria-dropeffect', 'move');
+                card.setAttribute('tabindex', '0');
+                card.textContent = text;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = '×';
+                deleteBtn.className = 'ml-2 text-xl font-bold text-gray-600 hover:text-red-500';
+                deleteBtn.onclick = () => {
+                    card.remove();
+                    kanbanTasks.delete(id);
+                    showMessage('Task deleted successfully.');
+                };
+                card.appendChild(deleteBtn);
+
+                kanbanTasks.set(id, { text, status });
+
+                return card;
+            }
+
+            function initializeKanban() {
+                const dropZones = document.querySelectorAll('.kanban-column');
+                dropZones.forEach(zone => {
+                    const input = zone.querySelector('.new-task-input');
+                    const button = zone.querySelector('.add-task-btn');
+
+                    button.onclick = () => {
+                        if (input.value.trim() !== '') {
+                            const newCard = createTaskCard(input.value.trim(), zone.dataset.status);
+                            zone.appendChild(newCard);
+                            input.value = '';
+                            attachDragEvents(newCard);
+                            showMessage('New task added!');
+                        }
+                    };
+                });
+                
+                initialTasks.forEach(task => {
+                    const card = createTaskCard(task.text, task.status);
+                    document.getElementById(task.status).appendChild(card);
+                });
+                
+                attachDragEvents(document.querySelectorAll('.draggable'));
+            }
+
+            function attachDragEvents(elements) {
+                let draggedItem = null;
+                
+                elements.forEach(item => {
+                    item.addEventListener('dragstart', () => {
+                        draggedItem = item;
+                        setTimeout(() => item.style.opacity = '0.5', 0);
+                        item.setAttribute('aria-grabbed', 'true');
+                    });
+                    item.addEventListener('dragend', () => {
+                        setTimeout(() => draggedItem.style.opacity = '1', 0);
+                        item.setAttribute('aria-grabbed', 'false');
+                        draggedItem = null;
+                    });
+                });
+
+                document.querySelectorAll('.kanban-column').forEach(zone => {
+                    zone.addEventListener('dragover', e => {
+                        e.preventDefault();
+                        zone.classList.add('over');
+                    });
+                    zone.addEventListener('dragleave', () => {
+                        zone.classList.remove('over');
+                    });
+                    zone.addEventListener('drop', () => {
+                        document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('over'));
+                        if (draggedItem) {
+                            const originalStatus = draggedItem.dataset.status;
+                            const newStatus = zone.dataset.status;
+                            const taskId = draggedItem.dataset.id;
+
+                            if (originalStatus !== newStatus) {
+                                zone.appendChild(draggedItem);
+                                
+                                draggedItem.classList.remove(statusColors[originalStatus]);
+                                draggedItem.classList.add(statusColors[newStatus]);
+
+                                draggedItem.dataset.status = newStatus;
+
+                                if(kanbanTasks.has(taskId)) {
+                                    kanbanTasks.get(taskId).status = newStatus;
+                                }
+
+                                showMessage(statusMessages[newStatus]);
+                            }
+                        }
+                    });
+                });
+            }
+            
+            initializeKanban();
+
+            // Function to save content for a specific day
+            function saveDayContent(dayId) {
+                const daySection = document.getElementById(dayId);
+                let content = `Work from ${dayId.charAt(0).toUpperCase() + dayId.slice(1)}:\n\n`;
+
+                const allInputs = daySection.querySelectorAll('textarea, input[type="text"], select');
+                allInputs.forEach(el => {
+                    if (el.classList.contains('new-task-input')) {
+                        return; // Skip new task input fields
+                    }
+                    let label = '';
+                    const id = el.id;
+                    if (id) {
+                        const labelEl = document.querySelector(`label[for="${id}"]`);
+                        if (labelEl && !labelEl.classList.contains('sr-only')) {
+                            label = labelEl.textContent.trim();
+                        }
+                    }
+                    if (!label) {
+                        const prevSibling = el.previousElementSibling;
+                        if (prevSibling && prevSibling.tagName === 'P' && prevSibling.classList.contains('font-semibold')) {
+                            label = prevSibling.textContent.trim();
+                        }
+                    }
+                    if (!label && el.placeholder) {
+                        label = el.placeholder.trim();
+                    }
+                    let value = el.value || 'No response provided.';
+                    if (el.tagName === 'SELECT') {
+                         const selectedOption = el.options[el.selectedIndex];
+                         value = selectedOption.text;
+                         content += `${label}:\n${value}\n\n`;
+                    } else {
+                        content += `${label}:\n${value}\n\n`;
+                    }
+                });
+
+                // Add personality info for Day 1
+                if (dayId === 'day1') {
+                    const roleTitleEl = document.getElementById('role-title');
+                    const roleDescriptionEl = document.getElementById('role-description');
+                    if (roleResultContainer && !roleResultContainer.classList.contains('hidden')) {
+                        content += '--- Your Potential Role ---\n\n';
+                        content += `${roleTitleEl.textContent}\n`;
+                        content += `${roleDescriptionEl.textContent}\n\n`;
+                    }
+                }
+
+                if (dayId === 'day3') {
+                    content += '--- Interactive Kanban Board State ---\n\n';
+                    const kanbanState = Array.from(kanbanTasks.values());
+                    const groupedTasks = kanbanState.reduce((acc, task) => {
+                        if (!acc[task.status]) acc[task.status] = [];
+                        acc[task.status].push(task.text);
+                        return acc;
+                    }, {});
+
+                    for (const status in groupedTasks) {
+                        content += `Tasks in ${status.toUpperCase()}:\n`;
+                        content += groupedTasks[status].map(t => `- ${t}`).join('\n') + '\n\n';
+                    }
+                    
+                    const userStoryDiv = document.getElementById('user-story-output');
+                    const stories = Array.from(userStoryDiv.querySelectorAll('p')).map(p => p.textContent.trim());
+                    if (stories.length > 0) {
+                        content += '--- User Stories ---\n\n';
+                        content += stories.join('\n') + '\n\n';
+                    }
+                }
+                
+                if (dayId === 'day4') {
+                    content += '--- Team Members ---\n\n';
+                    for (let i = 1; i <= 4; i++) {
+                        const name = document.getElementById(`member${i}-name`).value || 'Not entered';
+                        const role = document.getElementById(`member${i}-role`).value || 'Not entered';
+                        content += `Team Member ${i}:\nName: ${name}\nRole: ${role}\n\n`;
+                    }
+                }
+
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${dayId.replace('day', 'Day_')}_Work.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Combine files logic
+            document.getElementById('combine-button').addEventListener('click', () => {
+                const studentName = document.getElementById('student-name').value;
+                if (!studentName) {
+                    showMessage("Please enter your name before combining the files.");
+                    return;
+                }
+                
+                const dayCheckboxes = [
+                    { id: 'day1-file', checkbox: 'include-day1' },
+                    { id: 'day2-file', checkbox: 'include-day2' },
+                    { id: 'day3-file', checkbox: 'include-day3' },
+                    { id: 'day4-file', checkbox: 'include-day4' }
+                ];
+
+                const filesToCombine = dayCheckboxes
+                    .filter(d => document.getElementById(d.checkbox).checked)
+                    .map(d => document.getElementById(d.id).files[0])
+                    .filter(file => file);
+                
+                if (filesToCombine.length === 0) {
+                    showMessage("Please upload at least one file and select it.");
+                    return;
+                }
+
+                const readers = filesToCombine.map(() => new FileReader());
+                const fileContents = [];
+                let filesRead = 0;
+                
+                readers.forEach((reader, index) => {
+                    reader.onload = (e) => {
+                        fileContents[index] = e.target.result;
+                        filesRead++;
+                        if (filesRead === filesToCombine.length) {
+                            let combinedContent = `Robotics Program Management Report\nStudent Name: ${studentName}\n\n`;
+                            
+                            combinedContent += fileContents.join('\n\n---\n\n');
+                            
+                            const blob = new Blob([combinedContent], { type: 'text/plain' });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = `${studentName.replace(/ /g, '_')}_Robotics_Report.txt`;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            URL.revokeObjectURL(url);
+                            
+                            showMessage("Files combined and downloaded successfully!");
+                        }
+                    };
+                    reader.readAsText(filesToCombine[index]);
+                });
+            });
+
+            window.saveDayContent = saveDayContent;
+        });
+    </script>
 </body>
 </html>
