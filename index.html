@@ -303,34 +303,60 @@
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4" role="application" aria-roledescription="Interactive Kanban Board">
                             <div id="todo" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="todo" role="group" aria-labelledby="todo-heading">
                                 <h4 id="todo-heading" class="font-bold text-lg mb-2 text-center text-gray-800">TO DO</h4>
-                                <div class="flex gap-2 mb-2">
-                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
-                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to TO DO column">Add</button>
+                                <div class="flex flex-col sm:flex-row gap-2 mb-2 items-center">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border text-sm" placeholder="Add new task...">
+                                    <button class="add-task-btn px-2 py-1 button-primary text-xs whitespace-nowrap" aria-label="Add task to TO DO column">Add</button>
                                 </div>
                                 <!-- Initial draggable tasks moved here by JS -->
                             </div>
                             <div id="in-progress" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="in-progress" role="group" aria-labelledby="in-progress-heading">
                                 <h4 id="in-progress-heading" class="font-bold text-lg mb-2 text-center text-gray-800">IN PROGRESS</h4>
-                                <div class="flex gap-2 mb-2">
-                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
-                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to IN PROGRESS column">Add</button>
+                                <div class="flex flex-col sm:flex-row gap-2 mb-2 items-center">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border text-sm" placeholder="Add new task...">
+                                    <button class="add-task-btn px-2 py-1 button-primary text-xs whitespace-nowrap" aria-label="Add task to IN PROGRESS column">Add</button>
                                 </div>
                             </div>
                             <div id="testing" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="testing" role="group" aria-labelledby="testing-heading">
                                 <h4 id="testing-heading" class="font-bold text-lg mb-2 text-center text-gray-800">TESTING</h4>
-                                <div class="flex gap-2 mb-2">
-                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
-                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to TESTING column">Add</button>
+                                <div class="flex flex-col sm:flex-row gap-2 mb-2 items-center">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border text-sm" placeholder="Add new task...">
+                                    <button class="add-task-btn px-2 py-1 button-primary text-xs whitespace-nowrap" aria-label="Add task to TESTING column">Add</button>
                                 </div>
                             </div>
                             <div id="done" class="kanban-column drop-zone p-4 rounded-lg bg-gray-50 flex flex-col gap-2" data-status="done" role="group" aria-labelledby="done-heading">
                                 <h4 id="done-heading" class="font-bold text-lg mb-2 text-center text-gray-800">DONE</h4>
-                                <div class="flex gap-2 mb-2">
-                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border" placeholder="Add new task...">
-                                    <button class="add-task-btn px-4 py-2 button-primary text-sm whitespace-nowrap" aria-label="Add task to DONE column">Add</button>
+                                <div class="flex flex-col sm:flex-row gap-2 mb-2 items-center">
+                                    <input type="text" class="new-task-input p-2 flex-1 rounded-lg border text-sm" placeholder="Add new task...">
+                                    <button class="add-task-btn px-2 py-1 button-primary text-xs whitespace-nowrap" aria-label="Add task to DONE column">Add</button>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div role="region" aria-labelledby="part3-heading">
+                    <h3 id="part3-heading" class="text-2xl font-bold mb-4">Part 3: User Stories</h3>
+                    <iframe class="w-full aspect-video rounded-lg shadow-lg mb-6" src="https://www.youtube.com/embed/7hoGqhb6qAs" frameborder="0" allowfullscreen title="Video on User Stories"></iframe>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-700 mb-4">Write 3 user stories for our FTC robot. Use the format below.</p>
+                        <form id="user-story-form" class="space-y-4">
+                            <div>
+                                <label for="user" class="block text-gray-600 mb-1">As a [type of user],</label>
+                                <input type="text" id="user" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label for="goal" class="block text-gray-600 mb-1">I want [some goal]</label>
+                                <input type="text" id="goal" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label for="benefit" class="block text-gray-600 mb-1">so that [some reason/benefit]</label>
+                                <input type="text" id="benefit" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <button type="submit" class="w-full px-4 py-2 button-primary">Create User Story</button>
+                        </form>
+                        <div id="user-story-output" class="mt-4 space-y-2" aria-live="polite"></div>
+                        <label for="user-story-reflection" class="block text-gray-700 font-semibold mt-6">How does breaking down a project into user stories help the team? What are the benefits for a programmer and a designer?</label>
+                        <textarea id="user-story-reflection" class="w-full p-2 border rounded-lg resize-y mt-2" rows="4"></textarea>
                     </div>
                 </div>
 
@@ -391,39 +417,28 @@
             <div class="mt-12 bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-left">
                 <h3 class="text-2xl font-bold mb-4">Record Your Team Members</h3>
                 <p class="text-gray-600 mb-6">List the names and roles for each member of your newly formed team below.</p>
-                <div id="team-members-form" class="space-y-6">
-                    <div>
-                        <label for="member1-name" class="block text-gray-700 font-semibold mb-2">Team Member 1</label>
-                        <div class="flex flex-col sm:flex-row gap-4">
-                            <input type="text" id="member1-name" class="p-2 border rounded-lg w-full" placeholder="Name">
-                            <label for="member1-role" class="sr-only">Team Member 1 Role</label>
-                            <input type="text" id="member1-role" class="p-2 border rounded-lg w-full" placeholder="Role">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="member2-name" class="block text-gray-700 font-semibold mb-2">Team Member 2</label>
-                        <div class="flex flex-col sm:flex-row gap-4">
-                            <input type="text" id="member2-name" class="p-2 border rounded-lg w-full" placeholder="Name">
-                            <label for="member2-role" class="sr-only">Team Member 2 Role</label>
-                            <input type="text" id="member2-role" class="p-2 border rounded-lg w-full" placeholder="Role">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="member3-name" class="block text-gray-700 font-semibold mb-2">Team Member 3</label>
-                        <div class="flex flex-col sm:flex-row gap-4">
-                            <input type="text" id="member3-name" class="p-2 border rounded-lg w-full" placeholder="Name">
-                            <label for="member3-role" class="sr-only">Team Member 3 Role</label>
-                            <input type="text" id="member3-role" class="p-2 border rounded-lg w-full" placeholder="Role">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="member4-name" class="block text-gray-700 font-semibold mb-2">Team Member 4</label>
-                        <div class="flex flex-col sm:flex-row gap-4">
-                            <input type="text" id="member4-name" class="p-2 border rounded-lg w-full" placeholder="Name">
-                            <label for="member4-role" class="sr-only">Team Member 4 Role</label>
-                            <input type="text" id="member4-role" class="p-2 border rounded-lg w-full" placeholder="Role">
-                        </div>
-                    </div>
+                <div class="space-y-4">
+                    <label for="num-teammates" class="block text-gray-700 font-semibold">Number of Teammates:</label>
+                    <select id="num-teammates" class="w-full p-2 border rounded-lg shadow-sm bg-white">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4" selected>4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15</option>
+                    </select>
+                </div>
+                <div id="team-members-inputs" class="space-y-6 mt-6">
+                    <!-- Dynamic inputs will be inserted here by JavaScript -->
                 </div>
             </div>
 
@@ -649,7 +664,7 @@
                             const newCard = createTaskCard(input.value.trim(), zone.dataset.status);
                             zone.appendChild(newCard);
                             input.value = '';
-                            attachDragEvents(newCard);
+                            attachDragEvents([newCard]); // FIX: Apply drag events to the new card
                             showMessage('New task added!');
                         }
                     };
@@ -714,6 +729,31 @@
             }
             
             initializeKanban();
+
+            // Function to dynamically generate team member input fields
+            function generateTeamInputs() {
+                const container = document.getElementById('team-members-inputs');
+                const numTeammates = parseInt(document.getElementById('num-teammates').value, 10);
+                container.innerHTML = ''; // Clear existing inputs
+
+                for (let i = 1; i <= numTeammates; i++) {
+                    const div = document.createElement('div');
+                    div.className = 'space-y-2';
+                    div.innerHTML = `
+                        <label for="member-${i}-name" class="block text-gray-700 font-semibold">Team Member ${i}</label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="member-${i}-name" class="p-2 border rounded-lg w-full team-member-input-name" placeholder="Name">
+                            <label for="member-${i}-role" class="sr-only">Team Member ${i} Role</label>
+                            <input type="text" id="member-${i}-role" class="p-2 border rounded-lg w-full team-member-input-role" placeholder="Role">
+                        </div>
+                    `;
+                    container.appendChild(div);
+                }
+            }
+
+            // Call the function on page load and on select change
+            generateTeamInputs();
+            document.getElementById('num-teammates').addEventListener('change', generateTeamInputs);
 
             // Function to save content for a specific day
             function saveDayContent(dayId) {
@@ -787,10 +827,13 @@
                 
                 if (dayId === 'day4') {
                     content += '--- Team Members ---\n\n';
-                    for (let i = 1; i <= 4; i++) {
-                        const name = document.getElementById(`member${i}-name`).value || 'Not entered';
-                        const role = document.getElementById(`member${i}-role`).value || 'Not entered';
-                        content += `Team Member ${i}:\nName: ${name}\nRole: ${role}\n\n`;
+                    const memberNames = document.querySelectorAll('.team-member-input-name');
+                    const memberRoles = document.querySelectorAll('.team-member-input-role');
+
+                    for (let i = 0; i < memberNames.length; i++) {
+                        const name = memberNames[i].value || 'Not entered';
+                        const role = memberRoles[i].value || 'Not entered';
+                        content += `Team Member ${i + 1}:\nName: ${name}\nRole: ${role}\n\n`;
                     }
                 }
 
@@ -830,7 +873,9 @@
                     return;
                 }
 
-                const readers = filesToCombine.map(() => new FileReader());
+                // Use a Set to ensure we only process each file once, even if uploaded to multiple inputs.
+                const uniqueFiles = new Set(filesToCombine.map(file => file.name));
+                const readers = Array.from(uniqueFiles).map(() => new FileReader());
                 const fileContents = [];
                 let filesRead = 0;
                 
@@ -838,7 +883,7 @@
                     reader.onload = (e) => {
                         fileContents[index] = e.target.result;
                         filesRead++;
-                        if (filesRead === filesToCombine.length) {
+                        if (filesRead === readers.length) {
                             let combinedContent = `Robotics Program Management Report\nStudent Name: ${studentName}\n\n`;
                             
                             combinedContent += fileContents.join('\n\n---\n\n');
@@ -856,7 +901,10 @@
                             showMessage("Files combined and downloaded successfully!");
                         }
                     };
-                    reader.readAsText(filesToCombine[index]);
+                    const file = filesToCombine.find(f => f.name === Array.from(uniqueFiles)[index]);
+                    if (file) {
+                        reader.readAsText(file);
+                    }
                 });
             });
 
